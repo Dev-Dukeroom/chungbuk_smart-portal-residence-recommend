@@ -6,6 +6,7 @@ module.exports = {
 	env: {
 		node: true,
 		browser: true,
+		'vue/setup-compiler-macros': true,
 	},
 	extends: [
 		'eslint:recommended',

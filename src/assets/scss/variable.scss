@@ -1,29 +1,46 @@
-//color
 :root {
 	--active: #724598;
 	--active_light: #F5F4FF;
 	--active_sub: #E3DAEA;
 	--sub: #00AEBB;
-	--sub2: #009EAA;
 	--font_main: #2A2A2A;
 	--font_sub: #676767;
 	--font_des: #464646;
 	--font_placeholder: #B9BBBC;
-	--font_gray: #80889f;
 	--black: #3E3941;
 	--border1: #dedede;
 	--bg: #fafafa;
-	--bg-black: #272B30;
-	--deep_blue: #001655;
-	--board_title: #f6f7f9;
-	--skyblue: #E5F7FF;
-	--light_skyblue: #5190E8;
-	--light_red: #ff466e;
-	--green: #0f645b;
-	--error: #f92a2b;
-	--warning: #F7AF3C;
+
+	--page-bg: #f4f4f8;
+	--card-bg: #ffffff;
+	--card-radius: 20px;
+	--label-gray: #7a8194;
+	--meta-gray: #9ba2b4;
+	--pill-text: #3f4557;
+	--border-light: #e9eaf1;
+	--border-row: #f1f2f7;
+	--btn-dark: #2a2a2a;
+
+	--indicator-population: #6b4ec4;
+	--indicator-population-bg: #edeaf8;
+	--indicator-economy: #ffb303;
+	--indicator-economy-bg: #f8efe6;
+	--indicator-housing: #3e9e76;
+	--indicator-housing-bg: #e8f3ef;
+	--indicator-land: #b06a38;
+	--indicator-land-bg: #f6ede7;
+	--indicator-traffic: #3b82c4;
+	--indicator-traffic-bg: #e6f0f8;
+	--indicator-education: #724598;
+	--indicator-education-bg: #f1e9f5;
+	--indicator-health: #e05a6a;
+	--indicator-health-bg: #f9ebee;
+	--indicator-nature: #5aab4e;
+	--indicator-nature-bg: #ebf5e9;
+
 	--s10: 0.675rem;
 	--s12: 0.75rem;
+	--s13: 0.8125rem;
 	--s14: 0.875rem;
 	--s16: 1rem;
 	--s18: 1.125rem;
@@ -33,7 +50,4 @@
 	--s28: 1.75rem;
 	--s32: 2rem;
 	--s36: 2.25rem;
-	--s38: 2.375rem;
-	--s56: 3.5rem;
-	--s72: 4.5rem;
 }

@@ -9,6 +9,14 @@ const routes = [
 	},
 ]
 
+if (process.env.NODE_ENV === 'development') {
+	routes.push({
+		path: '/components',
+		name: 'ComponentShowcase',
+		component: () => import('@/views/dev/components/index.vue'),
+	})
+}
+
 const router = createRouter({
 	history: createWebHistory('/datahub/dataportal/residence-recommend'),
 	routes,
