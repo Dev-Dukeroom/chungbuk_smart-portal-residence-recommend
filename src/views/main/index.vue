@@ -9,6 +9,7 @@
       <div class="dashboard-grid">
         <weight-panel v-model="weights" />
         <dashboard-panel
+          :scope="scope"
           :selected-region="selectedRegion"
           :rankings="rankings"
           :selected-id="selectedId"
@@ -31,6 +32,7 @@ import { ref } from 'vue'
 import FilterBar from './components/Filter.vue'
 import WeightPanel from './components/WeightPanel.vue'
 import DashboardPanel from './components/Dashboard.vue'
+import { fetchHeatmap, fetchRegionDetail } from '@/utils/mapApi' // 지도 mock API
 import {
 	MOCK_RANKINGS,
 	MOCK_INFRA,
@@ -55,16 +57,36 @@ const profile = ref([...MOCK_PROFILE])
 const xaiHighlight = ref(MOCK_XAI_HIGHLIGHT)
 const xaiBody = ref(MOCK_XAI_BODY)
 
-function onReanalyze() {
-	// mock: no-op until API connected
+// 재분석 — 히트맵 랭킹 갱신 후 선택 지역 상세 재로드
+async function onReanalyze() {
+	const result = await fetchHeatmap({
+		scope: scope.value,
+		type: type.value,
+		weights: weights.value,
+	})
+	rankings.value = result.rankings
+	await onSelectRegion(selectedId.value)
 }
 
-function onSelectRegion(id) {
+// 랭킹·지도 공용 — 선택 지역 상세(프로파일·인프라·XAI) 갱신
+async function onSelectRegion(id) {
 	selectedId.value = id
 	const found = rankings.value.find((item) => item.id === id)
 	if (found) {
 		selectedRegion.value = found.name
 	}
+
+	const detail = await fetchRegionDetail({
+		id,
+		scope: scope.value,
+		type: type.value,
+		weights: weights.value,
+	})
+	profile.value = detail.profile
+	infra.value = detail.infra
+	population.value = detail.population
+	xaiHighlight.value = detail.xaiHighlight
+	xaiBody.value = detail.xaiBody
 }
 </script>
 

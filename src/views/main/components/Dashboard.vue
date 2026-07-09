@@ -12,9 +12,13 @@
           <span class="dashboard-card__meta">{{ selectedRegion }}</span>
         </div>
         <div class="heatmap-card__map">
-          <div class="heatmap-card__placeholder">
-            지도 영역 (Kakao Maps 연동 예정)
-          </div>
+          <!-- 카카오맵 히트맵 -->
+          <heatmap-map
+            :rankings="rankings"
+            :selected-id="selectedId"
+            :scope="scope"
+            @select="$emit('select', $event)"
+          />
           <div class="heatmap-card__legend">
             <div class="heatmap-card__legend-top">
               <span>정주환경 종합점수</span>
@@ -168,10 +172,15 @@ import { computed } from 'vue'
 import SegmentedControl from '@/components/info/SegmentedControl.vue'
 import AiBadge from '@/components/info/AiBadge.vue'
 import ProgressBar from '@/components/info/ProgressBar.vue'
+import HeatmapMap from '@/components/map/HeatmapMap.vue'
 import { INFRA_TYPES, POPULATION_TABS } from '@/utils/define'
 import { getIndicator } from '@/utils/indicators'
 
 const props = defineProps({
+	scope: { // 필터 범위 → 지도 중심 연동
+		type: String,
+		default: 'cheongju',
+	},
 	selectedRegion: {
 		type: String,
 		default: '',
@@ -341,6 +350,7 @@ const xaiIconSrc = require('@/assets/img/residence/icn_xai.svg')
 		bottom: 14px;
 		left: 14px;
 		right: 14px;
+		z-index: 2;
 		padding: 12px 15px;
 		background: rgba(255, 255, 255, 0.92);
 		backdrop-filter: blur(3px);
