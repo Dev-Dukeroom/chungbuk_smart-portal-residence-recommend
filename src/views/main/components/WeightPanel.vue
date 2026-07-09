@@ -28,7 +28,10 @@
             :style="{ color: indicator.color, backgroundColor: indicator.bg }"
           >{{ modelValue[indicator.key] }}</span>
         </div>
-        <div class="weight-slider__track-wrap">
+        <div
+          class="weight-slider__track-wrap"
+          :style="{ '--thumb-color': indicator.color }"
+        >
           <progress-bar
             :value="modelValue[indicator.key]"
             :color="indicator.color"
@@ -88,12 +91,15 @@ function updateWeight(key, e) {
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: 16px;
+		min-height: 23px;
 		gap: 12px;
 	}
 
 	&__title {
+		margin: 0;
 		font-size: var(--s16);
-		font-weight: 800;
+		font-weight: 700;
+		line-height: 22.48px;
 		color: var(--font_main);
 		letter-spacing: -0.4px;
 	}
@@ -102,6 +108,7 @@ function updateWeight(key, e) {
 		display: flex;
 		align-items: center;
 		gap: 8px;
+		line-height: 0;
 	}
 }
 
@@ -119,8 +126,7 @@ function updateWeight(key, e) {
 	}
 
 	&__foot {
-		margin-top: 16px;
-		padding-top: 16px;
+		padding: 9px 0 8px;
 		border-top: 1px solid var(--border-row);
 		font-size: var(--s12);
 		color: var(--label-gray);
@@ -153,7 +159,7 @@ function updateWeight(key, e) {
 		align-items: center;
 		gap: 9px;
 		font-size: 13.5px;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--font_des);
 	}
 
@@ -164,33 +170,70 @@ function updateWeight(key, e) {
 	}
 
 	&__val {
-		min-width: 38px;
-		padding: 2px 10px;
+		box-sizing: border-box;
+		width: 38px;
+		padding: 2px 0;
 		border-radius: 7px;
 		font-size: var(--s13);
-		font-weight: 800;
+		font-weight: 700;
 		text-align: center;
 	}
 
 	&__track-wrap {
 		position: relative;
 		height: 18px;
+		display: flex;
+  		align-items: center;
 
 		:deep(.progress-bar) {
 			pointer-events: none;
+			width: 100%;
 		}
 	}
 
 	&__range {
 		position: absolute;
-		top: 0;
+		top: 50%;
 		left: 0;
+		transform: translateY(-50%);
 		width: 100%;
 		height: 18px;
 		margin: 0;
-		opacity: 0;
+		-webkit-appearance: none;
+		appearance: none;
+		background: transparent;
 		cursor: pointer;
 		z-index: 2;
+
+		&::-webkit-slider-runnable-track {
+			height: 6px;
+			background: transparent;
+		}
+
+		&::-webkit-slider-thumb {
+			-webkit-appearance: none;
+			width: 18px;
+			height: 18px;
+			border-radius: 9px;
+			background: #fff;
+			border: 4px solid var(--thumb-color, var(--active));
+			margin-top: -6px;
+		}
+
+		&::-moz-range-track {
+			height: 6px;
+			background: transparent;
+			border: none;
+		}
+
+		&::-moz-range-thumb {
+			width: 18px;
+			height: 18px;
+			border-radius: 9px;
+			background: #fff;
+			border: 4px solid var(--thumb-color, var(--active));
+			box-sizing: border-box;
+		}
 	}
 }
 </style>

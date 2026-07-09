@@ -15,12 +15,18 @@
           <div class="heatmap-card__placeholder">
             지도 영역 (Kakao Maps 연동 예정)
           </div>
-        </div>
-        <div class="heatmap-card__legend">
-          <span>0</span>
-          <div class="heatmap-card__legend-bar" />
-          <span>Total Score</span>
-          <span>100</span>
+          <div class="heatmap-card__legend">
+            <div class="heatmap-card__legend-top">
+              <span>정주환경 종합점수</span>
+              <span>단위 : 점</span>
+            </div>
+            <div class="heatmap-card__legend-bar" />
+            <div class="heatmap-card__legend-scale">
+              <span>0</span>
+              <span>50</span>
+              <span>100</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -40,7 +46,10 @@
             :key="item.key"
             class="infra-cell"
           >
-            <div class="infra-cell__chip">
+            <div
+              class="infra-cell__chip"
+              :style="{ backgroundColor: item.chipBg }"
+            >
               <img
                 :src="getIconSrc(item.icon)"
                 :alt="item.label"
@@ -120,52 +129,33 @@
           </div>
           <span class="dashboard-card__meta">{{ selectedRegion }}</span>
         </div>
-        <div
-          v-for="row in profileRows"
-          :key="row.key"
-          class="profile-bar-row"
-        >
-          <span class="profile-bar-row__label">{{ row.label }}</span>
-          <progress-bar
-            :value="row.value"
-            :color="row.color"
-            variant="profile"
-            size="md"
-            show-value
-          />
+        <div class="profile-bar-list">
+          <div
+            v-for="row in profileRows"
+            :key="row.key"
+            class="profile-bar-row"
+          >
+            <span class="profile-bar-row__label">{{ row.label }}</span>
+            <progress-bar
+              :value="row.value"
+              :color="row.color"
+              variant="profile"
+              size="md"
+              show-value
+            />
+          </div>
         </div>
         <div class="xai-reason">
           <div class="xai-reason__title">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 15 15"
-              fill="none"
+            <img
+              :src="xaiIconSrc"
+              alt=""
+              class="xai-reason__icon"
             >
-              <circle
-                cx="7.5"
-                cy="7.5"
-                r="6"
-                stroke="#724598"
-                stroke-width="1.5"
-              />
-              <path
-                d="M7.5 4.5V8"
-                stroke="#724598"
-                stroke-width="1.5"
-                stroke-linecap="round"
-              />
-              <circle
-                cx="7.5"
-                cy="10.5"
-                r="0.75"
-                fill="#724598"
-              />
-            </svg>
             XAI 선정 이유
           </div>
           <p class="xai-reason__text">
-            {{ reason }}
+            <strong>{{ reasonHighlight }}</strong>{{ reasonBody }}
           </p>
         </div>
       </div>
@@ -210,7 +200,11 @@ const props = defineProps({
 		type: Array,
 		default: () => [],
 	},
-	reason: {
+	reasonHighlight: {
+		type: String,
+		default: '',
+	},
+	reasonBody: {
 		type: String,
 		default: '',
 	},
@@ -254,6 +248,8 @@ const profileRows = computed(() => {
 function getIconSrc(icon) {
 	return require(`@/assets/img/residence/${icon}`)
 }
+
+const xaiIconSrc = require('@/assets/img/residence/icn_xai.svg')
 </script>
 
 <style lang="scss" scoped>
@@ -282,33 +278,41 @@ function getIconSrc(icon) {
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: 16px;
+		min-height: 23px;
 		gap: 12px;
 	}
 
 	&__title {
+		margin: 0;
 		font-size: var(--s16);
-		font-weight: 800;
+		font-weight: 700;
+		line-height: 22.48px;
 		color: var(--font_main);
 		letter-spacing: -0.4px;
 	}
 
 	&__meta {
 		font-size: var(--s12);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--active);
 		white-space: nowrap;
+		line-height: 17.4px; 
 	}
 
 	&__unit {
 		font-size: var(--s12);
+		font-weight: 600;
 		color: var(--meta-gray);
 		white-space: nowrap;
+		line-height: 17.4px; 
+		letter-spacing: -0.3px;
 	}
 
 	&__title-row {
 		display: flex;
 		align-items: center;
 		gap: 8px;
+		line-height: 0;
 	}
 }
 
@@ -316,7 +320,8 @@ function getIconSrc(icon) {
 	&__map {
 		height: 420px;
 		background: linear-gradient(135deg, #e8f4f8 0%, #d4e8d4 50%, #f0e8d4 100%);
-		border-radius: 12px;
+		border: 1px solid var(--border-light);
+		border-radius: 14px;
 		position: relative;
 		overflow: hidden;
 	}
@@ -332,20 +337,47 @@ function getIconSrc(icon) {
 	}
 
 	&__legend {
+		position: absolute;
+		bottom: 14px;
+		left: 14px;
+		right: 14px;
+		padding: 12px 15px;
+		background: rgba(255, 255, 255, 0.92);
+		backdrop-filter: blur(3px);
+		border: 1px solid var(--border-light);
+		border-radius: 11px;
+		box-shadow: 0 4px 14px rgba(51, 30, 69, 0.12);
+	}
+
+	&__legend-top {
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		gap: 8px;
-		margin-top: 12px;
-		font-size: 11px;
-		color: var(--label-gray);
+		justify-content: space-between;
+		margin-bottom: 5px;
+		font-size: 11.5px;
+		font-weight: 700;
+		color: var(--pill-text);
+
+		span:last-child {
+			color: var(--meta-gray);
+		}
 	}
 
 	&__legend-bar {
-		width: 120px;
-		height: 8px;
-		border-radius: 4px;
-		background: linear-gradient(to right, #3e9e76, #ffb303, #e05a6a);
+		width: 100%;
+		height: 9px;
+		border-radius: 99px;
+		background: linear-gradient(to right, #e9def1, #9970ba, #5e3880);
+		margin-bottom: 5px;
+	}
+
+	&__legend-scale {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 10.5px;
+		font-weight: 700;
+		color: var(--meta-gray);
 	}
 }
 
@@ -360,20 +392,20 @@ function getIconSrc(icon) {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: 17px 7px;
-	background: var(--page-bg);
-	border-radius: 12px;
+	padding: 17px 7px 15px;
+	background: var(--card-bg);
+	border: 1px solid var(--border-row);
+	border-radius: 13px;
 	text-align: center;
 
 	&__chip {
 		width: 38px;
 		height: 38px;
-		border-radius: 10px;
-		background: var(--card-bg);
+		border-radius: 11px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin-bottom: 8px;
+		margin-bottom: 5px;
 	}
 
 	&__icon {
@@ -399,33 +431,40 @@ function getIconSrc(icon) {
 .population-summary {
 	display: flex;
 	align-items: center;
-	gap: 16px;
-	padding: 16px;
-	background: var(--page-bg);
-	border-radius: 12px;
+	gap: 12px;
+	padding: 16px 17px;
+	background: var(--card-bg);
+	border: 1px solid var(--border-light);
+	border-radius: 13px;
 	flex-wrap: wrap;
 
 	&__label {
-		font-size: var(--s14);
-		font-weight: 700;
-		color: var(--font_des);
+		font-size: 13.5px;
+		font-weight: 800;
+		color: var(--font_main);
 	}
 
 	&__meta {
 		font-size: var(--s12);
+		font-weight: 200;
 		color: var(--label-gray);
 		flex: 1;
+		line-height: 17.4px;
+		letter-spacing: -0.3px;
 	}
 
 	&__value {
-		font-size: var(--s32);
+		font-size: 26px;
 		font-weight: 800;
-		color: var(--font_main);
+		color: var(--active_deep);
+		margin-left: auto;
 
 		span {
 			font-size: var(--s14);
-			font-weight: 500;
+			font-weight: 600;
+			color: var(--pill-text);
 			margin-left: 4px;
+			vertical-align: 0.2em;
 		}
 	}
 }
@@ -442,7 +481,7 @@ function getIconSrc(icon) {
 	gap: 12px;
 	padding: 13px 15px;
 	border-radius: 13px;
-	border: 1px solid transparent;
+	border: 1px solid var(--border-light);
 	cursor: pointer;
 	transition: all 0.15s;
 
@@ -460,9 +499,9 @@ function getIconSrc(icon) {
 		align-items: center;
 		justify-content: center;
 		font-size: var(--s13);
-		font-weight: 800;
+		font-weight: 700;
 		color: var(--label-gray);
-		background: var(--page-bg);
+		background: var(--border-light);
 		flex-shrink: 0;
 
 		.ranking-item--active & {
@@ -477,44 +516,49 @@ function getIconSrc(icon) {
 	}
 
 	&__name {
-		font-size: var(--s14);
-		font-weight: 600;
+		font-size: 13.5px;
+		font-weight: 500;
 		color: var(--font_main);
-		margin-bottom: 6px;
+		margin-bottom: 8px;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 
 	&__score {
-		font-size: var(--s22);
+		font-size: 17px;
 		font-weight: 800;
-		color: var(--active);
+		color: var(--active_deep);
 		flex-shrink: 0;
 	}
+}
+
+.profile-bar-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
 
 .profile-bar-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	margin-bottom: 12px;
 
 	&__label {
 		width: 66px;
-		font-size: var(--s13);
+		font-size: 12.5px;
 		font-weight: 600;
-		color: var(--font_des);
+		color: var(--pill-text);
 		flex-shrink: 0;
 	}
 }
 
 .xai-reason {
 	margin-top: 16px;
-	padding: 17px;
+	padding: 22px 16px 16px;
 	background: #f5eff9;
-	border-radius: 12px;
-	border: 1px solid var(--active_sub);
+	border-radius: 13px;
+	border: 1px solid var(--xai-border);
 
 	&__title {
 		display: flex;
@@ -522,14 +566,26 @@ function getIconSrc(icon) {
 		gap: 6px;
 		font-size: var(--s13);
 		font-weight: 700;
-		color: var(--active);
+		color: var(--active_deep);
 		margin-bottom: 8px;
 	}
 
+	&__icon {
+		width: 15px;
+		height: 15px;
+		flex-shrink: 0;
+	}
+
 	&__text {
-		font-size: var(--s13);
-		color: var(--font_des);
-		line-height: 1.6;
+		margin: 0;   
+		font-size: 12.5px;
+		color: var(--pill-text);
+		line-height: 1.62;
+
+		strong {
+			font-weight: 700;
+			color: var(--active_deep);
+		}
 	}
 }
 

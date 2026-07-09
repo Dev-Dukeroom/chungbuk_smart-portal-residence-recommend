@@ -32,8 +32,8 @@ defineEmits(['update:modelValue'])
 .segmented-control {
 	display: inline-flex;
 	padding: 3px;
-	background: var(--page-bg);
-	border-radius: 7px;
+	background: var(--seg-bg);
+	border-radius: 9px;
 	gap: 0;
 
 	&__btn {

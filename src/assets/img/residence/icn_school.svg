@@ -1,4 +1,5 @@
-﻿<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="18" height="18" rx="4" fill="#724598" fill-opacity="0.15"/>
-<circle cx="9" cy="9" r="4" fill="#724598"/>
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Vector" d="M5.83333 9.16667V12.5C5.83333 13.3333 10 15 10 15C10 15 14.1667 13.3333 14.1667 12.5V9.16667M2.5 7.5L10 4.16667L17.5 7.5L10 10.8333L2.5 7.5Z" stroke="var(--stroke-0, #005377)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 </svg>

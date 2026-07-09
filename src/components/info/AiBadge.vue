@@ -16,7 +16,7 @@
 	border-radius: 6px;
 	color: #fff;
 	font-size: 10px;
-	font-weight: 800;
+	font-weight: 700;
 	flex-shrink: 0;
 }
 </style>

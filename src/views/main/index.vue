@@ -16,7 +16,8 @@
           :population="population"
           :population-tab="populationTab"
           :profile="profile"
-          :reason="xaiReason"
+          :reason-highlight="xaiHighlight"
+          :reason-body="xaiBody"
           @select="onSelectRegion"
           @update:population-tab="populationTab = $event"
         />
@@ -36,7 +37,8 @@ import {
 	MOCK_POPULATION,
 	MOCK_PROFILE,
 	MOCK_WEIGHTS,
-	MOCK_XAI_REASON,
+	MOCK_XAI_HIGHLIGHT,
+	MOCK_XAI_BODY,
 	SELECTED_REGION,
 } from '@/utils/define'
 
@@ -50,7 +52,8 @@ const rankings = ref([...MOCK_RANKINGS])
 const infra = ref([...MOCK_INFRA])
 const population = ref({ ...MOCK_POPULATION })
 const profile = ref([...MOCK_PROFILE])
-const xaiReason = ref(MOCK_XAI_REASON)
+const xaiHighlight = ref(MOCK_XAI_HIGHLIGHT)
+const xaiBody = ref(MOCK_XAI_BODY)
 
 function onReanalyze() {
 	// mock: no-op until API connected

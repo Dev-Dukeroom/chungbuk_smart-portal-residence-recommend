@@ -88,7 +88,6 @@ function onScopeChange(e) {
 	padding: 20px 21px;
 	background: var(--card-bg);
 	border-radius: var(--card-radius);
-	width: 100%;
 
 	&__label {
 		font-size: var(--s13);

@@ -85,8 +85,8 @@ const fillStyle = computed(() => {
 	&__value {
 		font-size: var(--s13);
 		font-weight: 700;
-		color: var(--font_des);
-		min-width: 24px;
+		color: var(--font_main);
+		min-width: 30px;
 		text-align: right;
 		flex-shrink: 0;
 	}
@@ -107,6 +107,10 @@ const fillStyle = computed(() => {
 
 	&--profile {
 		flex: 1;
+
+		.progress-bar__track {
+			background: var(--border-row);
+		}
 	}
 
 	&--slider {
