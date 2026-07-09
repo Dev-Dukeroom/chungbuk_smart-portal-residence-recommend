@@ -60,3 +60,57 @@ const fillStyle = computed(() => {
 	}
 })
 </script>
+
+<style lang="scss" scoped>
+.progress-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+
+	&__track {
+		flex: 1;
+		background: var(--border-light);
+		border-radius: 99px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	&__fill {
+		height: 100%;
+		border-radius: 99px;
+		transition: width 0.2s ease;
+	}
+
+	&__value {
+		font-size: var(--s13);
+		font-weight: 700;
+		color: var(--font_des);
+		min-width: 24px;
+		text-align: right;
+		flex-shrink: 0;
+	}
+
+	&--sm .progress-bar__track {
+		height: 6px;
+	}
+
+	&--md .progress-bar__track {
+		height: 8px;
+	}
+
+	&--ranking {
+		.progress-bar__fill {
+			background: var(--active);
+		}
+	}
+
+	&--profile {
+		flex: 1;
+	}
+
+	&--slider {
+		pointer-events: none;
+	}
+}
+</style>

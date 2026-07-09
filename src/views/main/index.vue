@@ -6,49 +6,30 @@
         v-model:type="type"
         @reanalyze="onReanalyze"
       />
-      <dashboard-grid>
-        <template #left>
-          <weight-panel v-model="weights" />
-        </template>
-        <template #middle>
-          <div class="dashboard-middle">
-            <heatmap-card :region="selectedRegion" />
-            <infra-status-card
-              :infra="infra"
-              :population="population"
-              :population-tab="populationTab"
-              @update:population-tab="populationTab = $event"
-            />
-          </div>
-        </template>
-        <template #right>
-          <div class="dashboard-right">
-            <ranking-card
-              :list="rankings"
-              :selected-id="selectedId"
-              @select="onSelectRegion"
-            />
-            <profile-card
-              :region="selectedRegion"
-              :indicators="profile"
-              :reason="xaiReason"
-            />
-          </div>
-        </template>
-      </dashboard-grid>
+      <div class="dashboard-grid">
+        <weight-panel v-model="weights" />
+        <dashboard-panel
+          :selected-region="selectedRegion"
+          :rankings="rankings"
+          :selected-id="selectedId"
+          :infra="infra"
+          :population="population"
+          :population-tab="populationTab"
+          :profile="profile"
+          :reason="xaiReason"
+          @select="onSelectRegion"
+          @update:population-tab="populationTab = $event"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import FilterBar from './components/filter/FilterBar.vue'
-import DashboardGrid from './components/dashboard/DashboardGrid.vue'
-import WeightPanel from './components/dashboard/weight/WeightPanel.vue'
-import HeatmapCard from './components/dashboard/map/HeatmapCard.vue'
-import InfraStatusCard from './components/dashboard/infra/InfraStatusCard.vue'
-import RankingCard from './components/dashboard/ranking/RankingCard.vue'
-import ProfileCard from './components/dashboard/profile/ProfileCard.vue'
+import FilterBar from './components/Filter.vue'
+import WeightPanel from './components/WeightPanel.vue'
+import DashboardPanel from './components/Dashboard.vue'
 import {
 	MOCK_RANKINGS,
 	MOCK_INFRA,
@@ -83,3 +64,33 @@ function onSelectRegion(id) {
 	}
 }
 </script>
+
+<style lang="scss" scoped>
+.residence-page {
+	background: var(--page-bg);
+	min-height: 100vh;
+	padding: 28px 0 56px;
+}
+
+.residence-wrap {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.dashboard-grid {
+	display: grid;
+	grid-template-columns: 300px 1fr;
+	gap: 20px;
+	align-items: start;
+}
+
+@media (max-width: 1440px) {
+	.dashboard-grid {
+		grid-template-columns: 1fr;
+	}
+}
+</style>
