@@ -33,6 +33,7 @@ defineEmits(['click'])
 	color: var(--pill-text);
 	font-size: 13.5px;
 	font-weight: 500;
+	letter-spacing: -0.3375px;
 	cursor: pointer;
 	white-space: nowrap;
 	transition: all 0.15s;
@@ -41,7 +42,7 @@ defineEmits(['click'])
 		background: var(--active);
 		border-color: var(--active);
 		color: #fff;
-		font-weight: 700;
+		font-weight: 600;
 	}
 }
 </style>

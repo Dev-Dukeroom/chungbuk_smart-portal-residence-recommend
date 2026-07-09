@@ -92,7 +92,7 @@ function onScopeChange(e) {
 
 	&__label {
 		font-size: var(--s13);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--label-gray);
 		letter-spacing: -0.325px;
 		white-space: nowrap;
@@ -110,11 +110,6 @@ function onScopeChange(e) {
 		display: flex;
 		align-items: center;
 		gap: 18px;
-	}
-
-	&__type-group {
-		flex: 1;
-		min-width: 0;
 	}
 
 	&__pills {
@@ -136,8 +131,10 @@ function onScopeChange(e) {
 		border: 1px solid var(--label-gray);
 		border-radius: 10px;
 		font-size: var(--s14);
+		font-weight: 500;
 		color: var(--font_main);
 		font-family: inherit;
+		letter-spacing: -0.35px;
 		cursor: pointer;
 		min-width: 106px;
 	}
@@ -157,13 +154,15 @@ function onScopeChange(e) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	width: 82px;
 	height: 36px;
-	padding: 0 23px;
 	background: var(--btn-dark);
 	color: #fff;
 	border: none;
 	border-radius: 5px;
 	font-size: var(--s14);
+	font-weight: 400;
+	letter-spacing: -0.35px;
 	cursor: pointer;
 	flex-shrink: 0;
 
